@@ -20,3 +20,15 @@ with open(Path("data") / "departements.csv", "w", newline="", encoding="utf-8") 
     ecrivain.writeheader()
     ecrivain.writerows({"code": d["code"], "nom": d["nom"]} for d in departements)
 print(f"Noms des départements téléchargés : {len(departements)}")
+
+# Contours des départements (outre-mer compris), pour la carte
+CONTOURS_URL = "https://raw.githubusercontent.com/gregoiredavid/france-geojson/master/departements-avec-outre-mer.geojson"
+CONTOURS = Path("data") / "departements.geojson"
+urllib.request.urlretrieve(CONTOURS_URL, CONTOURS)
+print(f"Contours téléchargés : {CONTOURS} ({CONTOURS.stat().st_size / 1e6:.1f} Mo)")
+
+# Enquêtes de victimation « Cadre de vie et sécurité » (SSMSI/Insee), résultats détaillés
+CVS_URL = "https://www.data.gouv.fr/api/1/datasets/r/bc94340e-1de5-4380-9963-63f1326168db"
+CVS = Path("data") / "victimation_cvs.csv"
+urllib.request.urlretrieve(CVS_URL, CVS)
+print(f"Enquêtes de victimation téléchargées : {CVS} ({CVS.stat().st_size / 1e6:.1f} Mo)")
